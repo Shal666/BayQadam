@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Финансовый калькулятор — FinGram</title>
+  <link rel="stylesheet" href="./source/styles/mycss.css" />
+  <style>
+    /* ====== HEADER ====== */
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 20px;
+    }
+
+    .logo-img {
+      height: 45px;
+    }
+
+    .page-title {
+      font-size: 18px;
+      color: #0b66ff;
+      margin: 0;
+      flex: 1;
+      text-align: center;
+    }
+
+    /* ====== БУРГЕР ====== */
+    .burger {
+      font-size: 28px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #0b66ff;
+      z-index: 1001;
+    }
+
+    .nav {
+      position: fixed;
+      top: 0;
+      right: -260px;
+      width: 250px;
+      height: 100%;
+      background: #fff;
+      box-shadow: -4px 0 10px rgba(0,0,0,0.1);
+      transition: right 0.3s ease-in-out;
+      padding: 80px 25px 0;
+      z-index: 1000;
+    }
+
+    .nav.active {
+      right: 0;
+    }
+
+    .nav ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .nav li {
+      margin-bottom: 20px;
+    }
+
+    .nav a {
+      color: #333;
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav a:hover {
+      color: #0b66ff;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      font-size: 28px;
+      border: none;
+      background: none;
+      cursor: pointer;
+      color: #0b66ff;
+    }
+
+    @media (min-width: 768px) {
+      .burger, .close-btn {
+        display: none;
+      }
+
+      .nav {
+        position: static;
+        height: auto;
+        width: auto;
+        box-shadow: none;
+        padding: 0;
+        right: auto;
+      }
+
+      .nav ul {
+        display: flex;
+        gap: 30px;
+      }
+
+      .page-title {
+        text-align: left;
+        margin-left: 20px;
+      }
+    }
+
+    /* ====== КАЛЬКУЛЯТОР ====== */
+    .section.calculator {
+      padding: 80px 20px;
+    }
+    .form label {
+      display: block;
+      margin-bottom: 15px;
+      font-weight: 600;
+    }
+    .form input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+      margin-top: 5px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    .btn.primary {
+      background: #0b66ff;
+      color: #fff;
+    }
+    .btn.outline {
+      background: none;
+      border: 2px solid #0b66ff;
+      color: #0b66ff;
+    }
+    .result-box {
+      margin-top: 30px;
+      background: #f8f9fa;
+      padding: 20px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">
+        <img src="./source/images/logologo.png" alt="FinGram" class="logo-img">
+      </a>
+
+      <h2 class="page-title">Калькулятор</h2>
+
+      <button id="burger" class="burger" aria-label="menu">☰</button>
+
+      <nav id="nav" class="nav">
+        <button id="closeNav" class="close-btn">×</button>
+        <ul>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="calculator.html" class="active">Калькулятор</a></li>
+          <li><a href="credit.html">Кредит</a></li>
+          <li><a href="#contact">Контакты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section calculator">
+      <div class="container">
+        <h1>Финансовый калькулятор</h1>
+        <p>Узнай, сколько ты можешь откладывать и как улучшить свои финансы 💰</p>
+
+        <form id="calcForm" class="form">
+          <label>Месячный доход (₸)
+            <input type="number" id="income" placeholder="Например, 300000" required>
+          </label>
+          <label>Ежемесячные расходы (₸)
+            <input type="number" id="expenses" placeholder="Например, 200000" required>
+          </label>
+          <label>Текущий долг (₸)
+            <input type="number" id="debt" placeholder="Например, 150000" required>
+          </label>
+          <button type="submit" class="btn primary">Рассчитать</button>
+        </form>
+
+        <div id="result" class="result-box" hidden>
+          <h3>Результат</h3>
+          <p id="summary"></p>
+          <p id="advice"></p>
+          <button id="resetCalc" class="btn outline">Новый расчёт</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© FinGram — финансовая грамотность, Казахстан</p>
+    </div>
+  </footer>
+
+  <script>
+    // === БУРГЕР ===
+    const burger = document.getElementById('burger');
+    const nav = document.getElementById('nav');
+    const closeNav = document.getElementById('closeNav');
+
+    burger.addEventListener('click', () => nav.classList.add('active'));
+    closeNav.addEventListener('click', () => nav.classList.remove('active'));
+
+    // === КАЛЬКУЛЯТОР ===
+    const form = document.getElementById('calcForm');
+    const resultBox = document.getElementById('result');
+    const summary = document.getElementById('summary');
+    const advice = document.getElementById('advice');
+    const resetBtn = document.getElementById('resetCalc');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const income = Number(document.getElementById('income').value);
+      const expenses = Number(document.getElementById('expenses').value);
+      const debt = Number(document.getElementById('debt').value);
+
+      const balance = income - expenses;
+      const savePercent = (balance / income) * 100;
+
+      summary.innerHTML = `
+        <b>Доход:</b> ${income.toLocaleString()} ₸<br>
+        <b>Расходы:</b> ${expenses.toLocaleString()} ₸<br>
+        <b>Остаток:</b> ${balance.toLocaleString()} ₸
+      `;
+
+      let text = '';
+
+      if (balance <= 0) {
+        text = 'Ты тратишь больше, чем зарабатываешь. Попробуй сократить ненужные траты и составить бюджет.';
+      } else if (savePercent < 10) {
+        text = 'Хорошее начало! Попробуй откладывать хотя бы 10% дохода каждый месяц на депозит или цель.';
+      } else if (savePercent < 30) {
+        text = 'Отлично! Ты уже умеешь управлять деньгами. Попробуй часть вложить в долгосрочные накопления.';
+      } else {
+        text = 'Ты настоящий пример финансовой дисциплины! Подумай об инвестициях и диверсификации.';
+      }
+
+      if (debt > 0) {
+        text += '<br><br>💡 Совет: начни с погашения долга с наибольшей ставкой или используй метод "снежного кома".';
+      }
+
+      advice.innerHTML = text;
+      resultBox.hidden = false;
+      form.style.display = 'none';
+    });
+
+    resetBtn.addEventListener('click', () => {
+      form.reset();
+      form.style.display = '';
+      resultBox.hidden = true;
+    });
+  </script>
+</body>
+</html>

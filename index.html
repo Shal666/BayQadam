@@ -1,162 +1,176 @@
-<!DOCTYPE html>
-<html lang="en">
-
+<!doctype html>
+<html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-    <link rel="stylesheet" href="source/styles/mycss.css">
-    <link rel="website icon" type="png" 
-    href="./source/files/favicon_io/IMG_7689-Photoroom.png">
-    <link href="https://fonts.googleapis.com/css2?family=Lexend&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Cabin:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
-    <title>Главная страница</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BayQadam — Финансовая грамотность</title>
+  <link rel="stylesheet" href="./source/styles/mycss.css" />
 </head>
-
 <body>
-    <header>
-        <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
-            <div class="container-fluid">
-                <a class="navbar-brand" href="index.html"><img src="source/files/favicon_io/IMG_7689-Photoroom.png"
-                        alt="..."></a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-                    data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false"
-                    aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
-                    <div class="navbar-nav">
-                        <a class="nav-link active" aria-current="page" href="index.html">Главная страница</a>
-                        <a class="nav-link" href="project.html">Проекты</a>
-                        <a class="nav-link" href="contact.html">Контакты</a>
-                    </div>
-                </div>
-            </div>
-        </nav>
-    </header>
-
-    <section>
-        <div class="video-container">
-            <video autoplay muted loop playsinline class="fullscreen-video">
-                <source src="./source/files/favicon_io/IMG_7618.mp4" type="video/mp4">
-            </video>
-            <div class="video-overlay"></div>
-            <div class="text-container">
-                <h1 class="main-title">Профессиональные видеосъемки для любых событий</h1>
-                <p class="subtitle">Я профессиональные видеограф, готов превратить ваши идеи в визуальные шедевры
-                </p>
-            </div>
-        </div>
-        <a href="https://wa.me/77077332002" id="whatsappBtn" class="whatsapp-btn" target="_blank">
-            <img src="source/files/favicon_io/whatsapp.png" alt="WhatsApp" class="whatsapp-icon">
-            Напишите нам
+  <header class="site-header">
+    <div class="container header-inner">
+        <a class="logo" href="#">
+            <img src="./source/images/logologo.png" alt="FinGram" class="logo-img">
         </a>
+      <button id="burger" class="burger" aria-label="menu">☰</button>
+    </div>
 
+    <nav id="nav" class="nav">
+      <ul>
+        <li><a href="calculator.html">Калькулятор</a></li>
+        <li><a href="credit.html">Кредитный расчет</a></li>
+        <li><a href="video.html">Видео Уроки </a></li>
+        <li><a href="#about">О нас</a></li>
+        <li><a href="#features">Функции</a></li>
+        <li><a href="#advantages">Преимущества</a></li>
+        <li><a href="#contact">Контакты</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <h1>Учись управлять деньгами и делай это правильно</h1>
+        <p>Локальный сервис для Казахстана: бюджет, цели, кредиты, интерактивные уроки и геймификация.</p>
+        <div class="hero-cta">
+          <a class="btn primary" href="#features">Попробовать</a>
+          <button class="btn outline" id="openQuiz">Быстрый тест (30 сек)</button>
+        </div>
+      </div>
     </section>
 
-    <section class="container">
-        <div class="profile-photo">
-            <img src="./source/images/Турлан.JPG" alt="Фото Турлана">
-        </div>
-        <div class="answer">
-            <h1 class="profile-title">Кто я?</h1>
-            <p>Меня зовут Турлан, я видеограф с 3-летним опытом работы, в том числе с крупными компаниями. </p>
-            <p>Я не просто создаю видео, но и помогаю своим клиентам с:</p>
-            <ul>
-                <li>🎬 Разработкой сценария</li>
-                <li>💡 Генерацией идей и креативов</li>
-            </ul>
-            <p>Если вы хотите получить яркие и качественные рилс для Instagram, которые помогут выделиться и привлечь
-                аудиторию, напишите мне!</p>
-            <p>Мое портфолио прикреплено ниже – посмотрите мои работы и убедитесь, что я могу помочь вам реализовать
-                ваши идеи.</p>
-            <p>Буду рад сотрудничеству!</p>
-        </div>
+    <section id="about" class="section about">
+      <div class="container">
+        <h2>О нас</h2>
+        <p>
+          Мы объединяем финансовое образование и инструменты управления деньгами в одном приложении.
+          Поддержка локальных банков и валют, интерактивные модули, планирование целей и личные советы.
+        </p>
+      </div>
     </section>
 
-
-    <section class="photo-grid">
-        <img src="./source/images/sdu.jpg" alt="Фото 1">
-        <img src="./source/images/marry.jpg" alt="Фото 2">
-        <img src="./source/images/kobekh.PNG" alt="Фото 3">
-        <img src="./source/images/wildcats3x3.jpg" alt="Фото 4">
-        <img src="./source/images/picnic.jpg" alt="Фото 5">
-        <img src="./source/images/wildcats.jpg" alt="Фото 6">
+    <section id="features" class="section features">
+      <div class="container">
+        <h2>Ключевые функции</h2>
+        <div class="cards">
+            <article class="card">
+                <h3>Трекинг расходов</h3>
+                <p>Быстрая запись трат, категории, ежедневные подсказки.</p>
+              </article>
+          <article class="card">
+            <h3>Планирование целей</h3>
+            <p>Создавайте цели с графиком и прогрессом.</p>
+          </article>
+          <article class="card">
+            <h3>Кредиты и калькуляторы</h3>
+            <p>Калькуляторы кредитов и напоминания о платежах.</p>
+          </article>
+          <article class="card">
+            <h3>Обучение + Геймификация</h3>
+            <p>Квизы, задания и прогресс с наградами.</p>
+          </article>
+        </div>
+      </div>
     </section>
 
-    <section>
-        <div class="clients-section">
-            <h2>С кем я работал</h2>
-            <div class="client-scroller">
-                <div class="client-track">
-                    <div class="client-logo"><img src="./source/images/logo1.png" alt="Company 1">
-                        <p class="client-name">Whoosh</p>
-                    </div>
-                    <div class="client-logo"><img src="./source/images/logo2.png" alt="Company 2">
-                        <p class="client-name">SDU university</p>
-                    </div>
-                    <div class="client-logo"><img src="./source/images/ljgj3.png" alt="Company 3">
-                        <p class="client-name">Almau university</p>
-                    </div>
-                    <div class="client-logo"><img src="./source/images/logo4.png" alt="Company 4">
-                        <p class="client-name">Megazakaz</p>
-                    </div>
-                    <div class="client-logo"><img src="./source/images/logo5.png" alt="Company 4">
-                        <p class="client-name">Павел Коктышев</p>
-                    </div>
-                    <div class="client-logo"><img src="./source/images/logo7.png" alt="Company 4">
-                        <p class="client-name">Happy cake</p>
-                    </div>
-
-
-                    <!-- Дублируем для бесшовной анимации -->
-                    <div class="client-logo"><img src="./source/images/logo1.png" alt="Company 1">
-                        <p class="client-name">Whoosh</p>
-                    </div>
-                    <div class="client-logo"><img src="./source/images/logo2.png" alt="Company 2">
-                        <p class="client-name">SDU university</p>
-                    </div>
-                    <div class="client-logo"><img src="./source/images/ljgj3.png" alt="Company 3">
-                        <p class="client-name">Almau university</p>
-                    </div>
-                    <div class="client-logo"><img src="./source/images/logo4.png" alt="Company 4">
-                        <p class="client-name">Megazakaz</p>
-                    </div>
-                    <div class="client-logo"><img src="./source/images/logo5.png" alt="Company 4">
-                        <p class="client-name">Павел Коктышев</p>
-                    </div>
-                    <div class="client-logo"><img src="./source/images/logo7.png" alt="Company 4">
-                        <p class="client-name">Happy cake</p>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <section id="advantages" class="section advantages">
+      <div class="container">
+        <h2>Наши преимущества</h2>
+        <ul class="adv-list">
+          <li>Локализация для Казахстана: валюты, банки и культура</li>
+          <li>Интеграция обучения и инструментов управления</li>
+          <li>Персональные рекомендации и геймификация</li>
+        </ul>
+      </div>
     </section>
 
-    <section class="consultation">
-        <div class="consultation-image">
-            <img src="./source/images/workinggg.JPG" alt="Консультация">
-        </div>
-        <div class="consultation-content">
-            <h2>Бесплатная консультация</h2>
-            <p>Получите несколько идей для<br>рекламы вашего бренда бесплатно.</p>
-            <a class="consultation-button" id="consultation-button-salim" href="https://wa.me/77077332002" target="_blank">
-                Связаться
-            </a>
-        </div>
+    <section id="signup" class="section signup">
+      <div class="container">
+        <h2>Начни сейчас</h2>
+        <form id="signupForm" class="form">
+          <label>
+            Телефон или e-mail
+            <input type="text" name="contact" required placeholder="+7 7xx xxx xxxx"/>
+          </label>
+          <div class="form-row">
+            <button class="btn primary" type="submit">Получить демо</button>
+            <button class="btn outline" type="button" id="downloadGuide">Скачать гайд</button>
+          </div>
+        </form>
+      </div>
     </section>
 
-    <footer class="footer">
-        <div class="container">
-            <p>&copy; 2025 Все права защищены.</p>
-        </div>
-    </footer>
+    <section id="contact" class="section contact">
+      <div class="container">
+        <h2>Контакты</h2>
+        <p>Email: hello@fingram.kz</p>
+        <p>Telegram: @FinGramSupport</p>
+      </div>
+    </section>
+  </main>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
-        crossorigin="anonymous"></script>
-    <script src="/script.js"></script>
+  <footer class="site-footer">
+    <div class="container">
+      <p>© FinGram — финансовая грамотность. Сделано для Казахстана.</p>
+    </div>
+  </footer>
+
+  <!-- Минимальное модальное окно для квиза -->
+<div id="quizModal" class="modal" aria-hidden="true">
+  <div class="modal-content">
+    <button class="modal-close" id="closeQuiz">✕</button>
+    <h3>Быстрый тест: ваши финансовые привычки</h3>
+    <form id="quizForm">
+      <label>1) Вы ведёте учёт расходов?
+        <select name="q1">
+          <option value="never">Никогда</option>
+          <option value="sometimes">Иногда</option>
+          <option value="always">Всегда</option>
+        </select>
+      </label>
+
+      <label>2) У вас есть финансовая цель?
+        <select name="q2">
+          <option value="no">Нет</option>
+          <option value="saving">Коплю</option>
+          <option value="invest">Инвестирую</option>
+        </select>
+      </label>
+
+      <label>3) Как часто вы откладываете часть дохода?
+        <select name="q3">
+          <option value="never">Никогда</option>
+          <option value="sometimes">Иногда</option>
+          <option value="regularly">Регулярно</option>
+        </select>
+      </label>
+
+      <label>4) Есть ли у вас резервный фонд (на 3-6 месяцев)?
+        <select name="q4">
+          <option value="no">Нет</option>
+          <option value="partial">Частично</option>
+          <option value="yes">Да, полностью</option>
+        </select>
+      </label>
+
+      <label>5) Вы инвестируете или планируете начать?
+        <select name="q5">
+          <option value="no">Нет</option>
+          <option value="soon">Планирую начать</option>
+          <option value="yes">Да, уже инвестирую</option>
+        </select>
+      </label>
+
+      <div class="form-row">
+        <button class="btn primary" type="submit">Узнать совет</button>
+        <button class="btn outline" type="button" id="quizCancel">Отмена</button>
+      </div>
+    </form>
+    <div id="quizResult" class="quiz-result" hidden></div>
+  </div>
+</div>
+
+  <script src="script.js"></script>
 </body>
-
-</html> 
+</html>

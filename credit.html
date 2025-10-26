@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BayQadam — Кредитный калькулятор</title>
+  <link rel="stylesheet" href="./source/styles/mycss.css" />
+  <style>
+    body {
+      background: #f5f7fb;
+      font-family: "Inter", sans-serif;
+    }
+    /* Базовые стили меню */
+.nav {
+  display: none;
+  background: white;
+  position: absolute;
+  top: 70px;
+  right: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  z-index: 100;
+  padding: 15px 25px;
+}
+
+.nav.active {
+  display: block;
+}
+
+.nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav li {
+  margin: 12px 0;
+}
+
+.nav a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+.nav a:hover {
+  color: #007bff;
+}
+
+/* Бургер */
+.burger {
+  font-size: 26px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #007bff;
+}
+
+/* На больших экранах меню всегда видно */
+@media (min-width: 768px) {
+  .burger {
+    display: none;
+  }
+
+  .nav {
+    display: block;
+    position: static;
+    box-shadow: none;
+    padding: 0;
+  }
+
+  .nav ul {
+    display: flex;
+    gap: 25px;
+  }
+
+  .nav li {
+    margin: 0;
+  }
+}
+    .credit-container {
+      max-width: 700px;
+      margin: 80px auto;
+      background: #fff;
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .form-group {
+      margin-bottom: 25px;
+    }
+
+    label {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    input[type=range], input[type=number] {
+      width: 100%;
+      appearance: none;
+      height: 6px;
+      background: #ddd;
+      border-radius: 5px;
+      outline: none;
+    }
+
+    input[type=range]::-webkit-slider-thumb {
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      background: #007bff;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background-color: #007bff;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    .result {
+      text-align: center;
+      margin-top: 25px;
+      font-weight: bold;
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    .chart {
+      margin-top: 30px;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+        <a class="logo" href="index.html">
+            <img src="./source/images/logologo.png" alt="FinGram" class="logo-img">
+        </a>
+      <button id="burger" class="burger" aria-label="menu">☰</button>
+    </div>
+
+    <nav id="nav" class="nav">
+      <ul>
+        <li><a href="index.html">Главная</a></li>
+        <li><a href="calculator.html">Калькулятор</a></li>
+        <li><a href="credit.html" class="active">Кредит</a></li>
+        <li><a href="#contact">Контакты</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="credit-container">
+      <h2>Кредитный калькулятор</h2>
+
+      <div class="form-group">
+        <label>
+          Сумма кредита: <span id="amountValue">1 000 000 ₸</span>
+        </label>
+        <input type="range" id="amount" min="50000" max="10000000" step="50000" value="1000000">
+      </div>
+
+      <div class="form-group">
+        <label>
+          Срок кредита: <span id="monthsValue">12 мес.</span>
+        </label>
+        <input type="range" id="months" min="3" max="60" step="1" value="12">
+      </div>
+
+      <div class="form-group">
+        <label>
+          Ставка: <span id="rateValue">15%</span>
+        </label>
+        <input type="range" id="rate" min="5" max="40" step="0.1" value="15">
+      </div>
+
+      <button onclick="calculateLoan()">Рассчитать</button>
+
+      <div class="result" id="result"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© FinGram — финансовая грамотность. Сделано для Казахстана.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    const amountInput = document.getElementById("amount");
+    const monthsInput = document.getElementById("months");
+    const rateInput = document.getElementById("rate");
+
+    const amountValue = document.getElementById("amountValue");
+    const monthsValue = document.getElementById("monthsValue");
+    const rateValue = document.getElementById("rateValue");
+
+    const resultDiv = document.getElementById("result");
+
+    function formatNumber(num) {
+      return num.toLocaleString("ru-RU");
+    }
+
+    function calculateLoan() {
+      const amount = parseFloat(amountInput.value);
+      const months = parseInt(monthsInput.value);
+      const annualRate = parseFloat(rateInput.value);
+      const monthlyRate = annualRate / 100 / 12;
+
+      const monthlyPayment = (amount * monthlyRate) / (1 - Math.pow(1 + monthlyRate, -months));
+      const totalPayment = monthlyPayment * months;
+      const overpayment = totalPayment - amount;
+
+      resultDiv.innerHTML = `
+        💰 Ежемесячный платёж: <b>${formatNumber(monthlyPayment.toFixed(0))} ₸</b><br>
+        📆 Общая сумма выплат: <b>${formatNumber(totalPayment.toFixed(0))} ₸</b><br>
+        💸 Переплата: <b>${formatNumber(overpayment.toFixed(0))} ₸</b>
+      `;
+    }
+
+    function updateValues() {
+      amountValue.textContent = formatNumber(amountInput.value) + " ₸";
+      monthsValue.textContent = monthsInput.value + " мес.";
+      rateValue.textContent = rateInput.value + " %";
+      calculateLoan();
+    }
+
+    amountInput.addEventListener("input", updateValues);
+    monthsInput.addEventListener("input", updateValues);
+    rateInput.addEventListener("input", updateValues);
+
+    updateValues();
+
+    // Бургер-меню
+    const burger = document.getElementById('burger');
+    const nav = document.getElementById('nav');
+    burger.addEventListener('click', () => nav.classList.toggle('active'));
+  </script>
+</body>
+</html>

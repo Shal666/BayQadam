@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Видео уроки — FinGram</title>
+  <link rel="stylesheet" href="./source/styles/mycss.css" />
+  <style>
+    .video-section {
+      padding: 60px 0;
+      background: #f9fafc;
+    }
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-top: 30px;
+    }
+    .video-card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      overflow: hidden;
+      transition: transform 0.2s ease;
+    }
+    .video-card:hover {
+      transform: translateY(-4px);
+    }
+    .video-card iframe {
+      width: 100%;
+      height: 200px;
+      border: none;
+    }
+    .video-card h3 {
+      font-size: 18px;
+      margin: 12px 16px;
+      color: #0b66ff;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">
+        <img src="./source/images/logologo.png" alt="FinGram" class="logo-img">
+      </a>
+      <button id="burger" class="burger" aria-label="menu">☰</button>
+    </div>
+    <nav id="nav" class="nav">
+      <ul>
+        <li><a href="index.html">Главная</a></li>
+        <li><a href="calculator.html">Калькулятор</a></li>
+        <li><a href="credit.html">Кредитный расчет</a></li>
+        <li><a href="video.html" class="active">Видео уроки</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="video-section">
+      <div class="container">
+        <h1>Видео уроки по финансовой грамотности</h1>
+        <p>Короткие и понятные уроки, которые помогут управлять деньгами, копить и инвестировать разумно.</p>
+
+        <div class="video-grid">
+
+          <div class="video-card">
+            <iframe src="https://www.youtube.com/embed/tTHRkVikOkQ" allowfullscreen></iframe>
+            <h3>Как составить личный бюджет</h3>
+          </div>
+
+          <div class="video-card">
+            <iframe src="https://www.youtube.com/embed/8nXaQC6jP0Q" allowfullscreen></iframe>
+            <h3>Что такое кредитный рейтинг</h3>
+          </div>
+
+          <div class="video-card">
+            <iframe src="https://www.youtube.com/embed/L2wbqL7pXCo" allowfullscreen></iframe>
+            <h3>Как копить эффективно</h3>
+          </div>
+
+          <div class="video-card">
+            <iframe src="https://www.youtube.com/embed/PnbQhYjGiek" allowfullscreen></iframe>
+            <h3>Как правильно инвестировать</h3>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© FinGram — финансовая грамотность. Казахстан, 2025.</p>
+    </div>
+  </footer>
+
+  <script>
+    const burger = document.getElementById('burger');
+    const nav = document.getElementById('nav');
+    burger.addEventListener('click', () => {
+      nav.classList.toggle('active');
+    });
+  </script>
+</body>
